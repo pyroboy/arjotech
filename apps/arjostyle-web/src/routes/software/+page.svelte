@@ -80,6 +80,9 @@
         >
           <!-- Image placeholder -->
           <div class="aspect-video relative overflow-hidden bg-dark">
+            {#if project.imageUrl}
+              <img src={project.imageUrl} alt={project.title} loading="lazy" class="absolute inset-0 w-full h-full object-cover object-top" style="image-rendering: pixelated" />
+            {:else}
             <div
               class="absolute inset-0 opacity-10"
               style="background-image: linear-gradient(rgba(6,182,212,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.4) 1px, transparent 1px); background-size: 28px 28px;"
@@ -92,15 +95,16 @@
                 <p class="text-[10px] font-mono text-tech tracking-widest">{project.techStack[0]}</p>
               </div>
             </div>
+            {/if}
             <!-- Status badge -->
             <div class="absolute top-3 left-3">
-              <span class="text-[10px] font-mono px-2 py-1 border {getStatusBadgeColor(project.status)}">
+              <span class="text-[10px] font-mono px-2 py-1 border bg-dark/80 {getStatusBadgeColor(project.status)}">
                 {getStatusLabel(project.status)}
               </span>
             </div>
             {#if project.featured}
               <div class="absolute top-3 right-3">
-                <span class="text-[10px] font-bold text-ink bg-ink/10 border border-ink px-2 py-1">
+                <span class="text-[10px] font-bold text-ink bg-dark/80 border border-ink px-2 py-1">
                   FEATURED
                 </span>
               </div>

@@ -15,6 +15,17 @@ export interface SoftwareProject {
 
 export const softwareProjects: SoftwareProject[] = [
   {
+    slug: 'mahal-kong-maharlika',
+    title: 'Mahal Kong Maharlika',
+    description: 'A pixel-art corruption simulator. Swipe your way from SK Chairperson to President of the fictional Republika ng Maharlika. Plays on phone and desktop.',
+    techStack: ['HTML5', 'JavaScript', 'Pixel Art', 'Python', 'Cloudflare Workers', 'D1'],
+    liveUrl: 'https://maharlika.arjostyle.com',
+    imageUrl: '/software/mkm/desktop.webp',
+    tags: ['Game', 'Satire', 'Pixel Art'],
+    status: 'production',
+    featured: true
+  },
+  {
     slug: 'claw-agent',
     title: 'Claw Agent',
     description: 'AI agent orchestration harness — a Rust/Tauri desktop app for managing multi-agent teams, mission planning, session lifecycle, health monitoring, and Discord integration. The control plane for autonomous AI workflows.',
